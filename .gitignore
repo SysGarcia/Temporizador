@@ -1,0 +1,3 @@
+# Lo que se genera al compilar o al usar el programa
+*.exe
+*.log
