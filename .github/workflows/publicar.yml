@@ -1,0 +1,25 @@
+# Al subir una etiqueta como v1.0.0, GitHub compila el instalador y crea la descarga.
+name: Publicar
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar
+        shell: cmd
+        run: call instalador\compilar.cmd
+
+      - name: Crear la descarga
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" publicar/Instalar-Temporizador.exe --title "Temporizador $GITHUB_REF_NAME" --generate-notes
